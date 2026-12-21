@@ -1,0 +1,20 @@
+[server]
+# hosts is overridden at startup with 0.0.0.0:$PORT
+max_connections = 8
+timeout = 30
+
+[auth]
+type = htpasswd
+htpasswd_filename = /var/lib/radicale/users
+htpasswd_encryption = bcrypt
+# iOS CalDAV clients URL-encode usernames in some flows
+urldecode_username = true
+
+[storage]
+filesystem_folder = /var/lib/radicale/collections
+
+[rights]
+type = owner_only
+
+[logging]
+level = warning

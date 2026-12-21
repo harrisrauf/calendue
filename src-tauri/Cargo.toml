@@ -1,0 +1,22 @@
+[package]
+name = "glass-calendar"
+version = "0.1.0"
+description = "A minimal, modern, glassy dark calendar"
+authors = ["you"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri-plugin-single-instance = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-http = "2.6.0"
+keyring = "4.2.0"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
