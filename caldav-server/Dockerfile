@@ -1,4 +1,4 @@
-FROM python:3.13.17-alpine
+FROM python:3.15.3-alpine
 
 RUN pip install --no-cache-dir 'radicale[bcrypt]==3.8.3' \
     && mkdir -p /etc/radicale /var/lib/radicale
