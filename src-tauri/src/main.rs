@@ -2,6 +2,11 @@
 
 
 
+const AUTOSTART_VALUE: &str = "Calendue";
+const LEGACY_AUTOSTART_VALUE: &str = "GlassCalendar";
+const RUN_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
+const KEYRING_SERVICE: &str = "glasscalendar-caldav"; // legacy name kept so saved CalDAV passwords keep working
+
 /// Registers the app to run at Windows startup via registry.
 /// Uses HKCU so no admin privileges needed.
 #[tauri::command]
@@ -23,9 +28,9 @@ fn register_autostart(_app_handle: tauri::AppHandle) -> Result<(), String> {
         let output = Command::new("reg")
             .args([
                 "add",
-                r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
+                RUN_KEY,
                 "/v",
-                "GlassCalendar",
+                AUTOSTART_VALUE,
                 "/t",
                 "REG_SZ",
                 "/d",
@@ -36,6 +41,10 @@ fn register_autostart(_app_handle: tauri::AppHandle) -> Result<(), String> {
             .map_err(|e| e.to_string())?;
 
         if output.status.success() {
+            // Clear the pre-rename startup value if it exists.
+            let _ = Command::new("reg")
+                .args(["delete", RUN_KEY, "/v", LEGACY_AUTOSTART_VALUE, "/f"])
+                .output();
             Ok(())
         } else {
             Err(String::from_utf8_lossy(&output.stderr).to_string())
@@ -55,22 +64,12 @@ fn unregister_autostart() -> Result<(), String> {
     #[cfg(target_os = "windows")]
     {
         use std::process::Command;
-        let output = Command::new("reg")
-            .args([
-                "delete",
-                r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
-                "/v",
-                "GlassCalendar",
-                "/f",
-            ])
-            .output()
-            .map_err(|e| e.to_string())?;
-
-        if output.status.success() {
-            Ok(())
-        } else {
-            Err(String::from_utf8_lossy(&output.stderr).to_string())
+        for value in [AUTOSTART_VALUE, LEGACY_AUTOSTART_VALUE] {
+            let _ = Command::new("reg")
+                .args(["delete", RUN_KEY, "/v", value, "/f"])
+                .output();
         }
+        Ok(())
     }
     #[cfg(not(target_os = "windows"))]
     {
@@ -79,8 +78,6 @@ fn unregister_autostart() -> Result<(), String> {
 }
 
 use tauri::{Manager, tray::{TrayIconBuilder, MouseButton, MouseButtonState, TrayIconEvent}};
-
-const KEYRING_SERVICE: &str = "glasscalendar-caldav";
 
 /// Stores the CalDAV password in Windows Credential Manager.
 #[tauri::command]
@@ -141,7 +138,7 @@ fn main() {
                 }
             }
 
-            let show = tauri::menu::MenuItemBuilder::with_id("show", "Show GlassCalendar").build(app)?;
+            let show = tauri::menu::MenuItemBuilder::with_id("show", "Show Calendue").build(app)?;
             let quit = tauri::menu::MenuItemBuilder::with_id("quit", "Quit").build(app)?;
             let menu = tauri::menu::MenuBuilder::new(app)
                 .item(&show)
@@ -150,7 +147,7 @@ fn main() {
                 .build()?;
 
             let _tray = TrayIconBuilder::new()
-                .tooltip("Glass Calendar")
+                .tooltip("Calendue")
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id.as_ref() {
                     "quit" => {

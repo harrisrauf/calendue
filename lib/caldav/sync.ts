@@ -129,7 +129,7 @@ async function ensureCollections(ctx: SyncContext): Promise<{ events: RemoteCale
       url: `${homeUrl}/${EVENTS_CALENDAR}`,
       props: {
         'd:displayname': EVENTS_CALENDAR,
-        'c:calendar-description': 'GlassCalendar events',
+        'c:calendar-description': 'Calendue events',
         'c:supported-calendar-component-set': [{ _attributes: { name: 'VEVENT' }, _text: '' }],
       },
     });
@@ -139,7 +139,7 @@ async function ensureCollections(ctx: SyncContext): Promise<{ events: RemoteCale
       url: `${homeUrl}/${TASKS_CALENDAR}`,
       props: {
         'd:displayname': TASKS_CALENDAR,
-        'c:calendar-description': 'GlassCalendar tasks',
+        'c:calendar-description': 'Calendue tasks',
         'c:supported-calendar-component-set': [{ _attributes: { name: 'VTODO' }, _text: '' }],
       },
     });
@@ -149,7 +149,7 @@ async function ensureCollections(ctx: SyncContext): Promise<{ events: RemoteCale
     events = calendars.find(c => calendarName(c) === EVENTS_CALENDAR);
     tasks = calendars.find(c => calendarName(c) === TASKS_CALENDAR);
   }
-  if (!events || !tasks) throw new Error('Could not create or find the GlassCalendar CalDAV collections.');
+  if (!events || !tasks) throw new Error('Could not create or find the Calendue CalDAV collections.');
   return { events, tasks };
 }
 

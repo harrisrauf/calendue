@@ -1,5 +1,5 @@
 /**
- * iCalendar mapping between GlassCalendar models and VEVENT/VTODO.
+ * iCalendar mapping between Calendue models and VEVENT/VTODO.
  *
  * Design notes (from the CalDAV research):
  * - Timed items use UTC date-times to avoid TZID interpretation bugs.

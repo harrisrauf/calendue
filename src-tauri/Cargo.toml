@@ -1,7 +1,7 @@
 [package]
 name = "glass-calendar"
 version = "0.1.0"
-description = "A minimal, modern, glassy dark calendar"
+description = "Calendue: a lightweight personal hub for your calendar, routines, to-dos, notes, and projects"
 authors = ["you"]
 edition = "2021"
 

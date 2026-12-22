@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, FileText, List, Minus, Maximize2, Minimize2, X, CheckSquare, Folder, Cloud, CloudOff } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileText, List, Minus, Maximize2, Minimize2, X, CheckSquare, Folder, Cloud, CloudOff } from 'lucide-react';
 import { formatMonthYear } from '../lib/date';
 import { twMerge } from 'tailwind-merge';
+import logoMark from '../src-tauri/icons/128x128.png';
 
 type PanelId = 'NOTES' | 'EVENTS' | 'TASKS' | 'TODAY' | 'PROJECTS' | 'SYNC';
 
@@ -67,10 +68,14 @@ export const TopBar: React.FC<TopBarProps> = ({
       {/* Left: Branding & Date */}
       <div className="flex items-center gap-2 sm:gap-4 md:gap-6 pointer-events-none min-w-0">
         <div className="flex items-center gap-2 text-white/90 pointer-events-auto">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-500/20">
-            <CalendarIcon className="w-4 h-4 text-white" />
-          </div>
-          <span className="font-semibold tracking-tight text-lg hidden sm:inline">GlassCalendar</span>
+          <img
+            src={logoMark}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="w-8 h-8 rounded-lg shadow-lg shadow-blue-500/20 select-none"
+          />
+          <span className="font-semibold tracking-tight text-lg hidden sm:inline">Calendue</span>
         </div>
 
         <div className="h-6 w-px bg-white/10 mx-2 hidden sm:block" />

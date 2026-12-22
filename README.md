@@ -1,13 +1,12 @@
 <div align="center">
-  <img src="src-tauri/icons/128x128.png" alt="GlassCalendar app icon" width="96" height="96" />
-  <h1>GlassCalendar</h1>
+  <img src="assets/calendue-banner.png" alt="Calendue logo" width="820" />
   <h3>One click. Instantly open. Instantly add a task.</h3>
   <p>The lightweight personal hub for your calendar, routines, to-dos, notes, and projects.<br />
   Built with Tauri v2, it opens full-screen in an instant and waits in your tray. Release builds start with Windows, and optional CalDAV sync keeps your phone in step.</p>
   <p>
     <a href="#whats-inside">What's inside</a> ·
     <a href="#keyboard-shortcuts">Keyboard shortcuts</a> ·
-    <a href="#install-glasscalendar">Install</a> ·
+    <a href="#install-calendue">Install</a> ·
     <a href="#sync-with-your-phone">Phone sync</a> ·
     <a href="#run-your-own-caldav-server">Self-host CalDAV</a> ·
     <a href="#build-from-source">Build from source</a> ·
@@ -15,17 +14,15 @@
   </p>
 </div>
 
-> **One app, two names:** the interface says **GlassCalendar**. The installer, Start Menu entry, executable, and app-data folder use the product name **Calendue** (`com.harris.calendue`). Same app, two labels.
+## Why Calendue
 
-## Why GlassCalendar
+You have a thought, a task, an appointment, or a habit to track. You should not need a login screen and four clicks to write it down. Calendue takes you from your desktop to a full-screen month view in one click, with the notes scratchpad already open on the right so you can capture something straight away.
 
-You have a thought, a task, an appointment, or a habit to track. You should not need a login screen and four clicks to write it down. GlassCalendar takes you from your desktop to a full-screen month view in one click, with the notes scratchpad already open on the right so you can capture something straight away.
-
-- **Fast to open, small to install.** Built on Tauri v2 and the system webview, with no bundled browser. The v0.1.0 Windows installers are 3.85 MB (NSIS) and 5.58 MB (MSI).
+- **Fast to open, small to install.** Built on Tauri v2 and the system webview, with no bundled browser. The v0.1.0 Windows installers are 3.84 MB (NSIS) and 5.56 MB (MSI).
 - **Always a click away.** Release builds start with Windows, close to the system tray, and bring the existing window forward when launched again.
 - **Covers the whole day.** Calendar events, monthly recurring events, daily routines with a seven-day report card, a Todo-day hit list, a scratchpad with saved notes, and project checklists.
 - **Brings your phone along.** Two-way CalDAV sync puts events in iPhone Calendar and tasks and routines in iPhone Reminders. Any CalDAV-capable client can use the same server.
-- **Stays yours.** All content lives in a plain JSON file on your machine, and sync runs against a CalDAV server you host. GlassCalendar has no telemetry and makes no network requests until you turn sync on.
+- **Stays yours.** All content lives in a plain JSON file on your machine, and sync runs against a CalDAV server you host. Calendue has no telemetry and makes no network requests until you turn sync on.
 
 ## What's inside
 
@@ -35,7 +32,7 @@ The month view is home base: seven columns, today highlighted in blue, and each 
 
 - **Click any day** to open that day's event list. If the day is empty, you land straight in the Add Event form with the title field focused. `Ctrl+N` opens a new event for the selected day (or today).
 - **Event details:** title, optional time, description, one of eight colors (blue, red, green, amber, purple, pink, cyan, gray), and an optional reminder for 1, 2, or 3 days before.
-- **Desktop reminders:** when an event enters its reminder window, GlassCalendar sends a desktop notification. Reminders are checked on launch and when the app crosses midnight.
+- **Desktop reminders:** when an event enters its reminder window, Calendue sends a desktop notification. Reminders are checked on launch and when the app crosses midnight.
 - **Monthly recurring events:** flip the **Monthly** toggle and the event repeats on the same day of every month. Deleting a recurring event asks whether to remove just this occurrence (remembered as an exception) or the whole series.
 - **All Events panel:** every dated event in chronological order, plus a strip listing your recurring events. Click a date to jump the calendar to it, or use **Clear Past Events** (with confirmation) to tidy up everything before today.
 
@@ -75,7 +72,7 @@ For the bigger things that need more than a single checkbox.
 
 ### ☁️ CalDAV Sync
 
-Keep your desktop and phone on the same page without a proprietary cloud in the middle. GlassCalendar speaks CalDAV through `tsdav` and iCalendar through `ical.js`, and the `caldav-server/` folder gives you a tiny Radicale server to host yourself.
+Keep your desktop and phone on the same page without a proprietary cloud in the middle. Calendue speaks CalDAV through `tsdav` and iCalendar through `ical.js`, and the `caldav-server/` folder gives you a tiny Radicale server to host yourself.
 
 - **Two-way, automatic sync** at launch, about five seconds after an edit, at midnight while the app is running, and on demand with **Sync now**.
 - **Events and tasks, each in their place:** events and monthly events go to `glasscalendar` (VEVENT); Todo-day items and today's routines go to `glassreminders` (VTODO). Both collections are created automatically on first sync.
@@ -98,7 +95,7 @@ Keep your desktop and phone on the same page without a proprietary cloud in the 
 
 Shortcuts pause while you are typing in an input or textarea (except `Esc`, which still closes the event modal).
 
-## Install GlassCalendar
+## Install Calendue
 
 ### Use a release installer (Windows)
 
@@ -111,18 +108,18 @@ If no release is published yet, build the installers yourself with [Build from s
 ### What happens on first launch
 
 - **Full-screen, frameless, glassy.** The window opens full-screen in a dark glass style. In windowed mode, drag the top bar to move it; the top-right controls minimize, toggle fullscreen, and close to the tray.
-- **Closing hides, quitting exits.** The close button sends GlassCalendar to the system tray. Left-click the tray icon to show or hide the app, or use the tray menu for **Show GlassCalendar** and **Quit**. Choose **Quit** when you want the process to exit completely.
-- **Starts with Windows.** Release builds register themselves for startup at login under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` (value `GlassCalendar`) and refresh that entry on each launch, so upgrades and moves don't leave a dead path behind. Development builds never register for startup.
+- **Closing hides, quitting exits.** The close button sends Calendue to the system tray. Left-click the tray icon to show or hide the app, or use the tray menu for **Show Calendue** and **Quit**. Choose **Quit** when you want the process to exit completely.
+- **Starts with Windows.** Release builds register themselves for startup at login under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` (value `Calendue`) and refresh that entry on each launch, so upgrades and moves don't leave a dead path behind. Development builds never register for startup.
 - **One window, always.** Launching Calendue while it is already running brings the existing window forward instead of opening a second copy.
 - **Notes are open first.** The scratchpad is visible on the right at launch; `Ctrl+F` or the Notes tab tucks it away, and any top-bar tab swaps the side panel.
 
 ## Sync with your phone
 
-CalDAV sync is optional. When enabled, GlassCalendar keeps its local data and your CalDAV server in step, so events appear in your phone's calendar and tasks appear in its reminders.
+CalDAV sync is optional. When enabled, Calendue keeps its local data and your CalDAV server in step, so events appear in your phone's calendar and tasks appear in its reminders.
 
 ### What travels where
 
-| GlassCalendar item | Stored locally | Synced over CalDAV | On your phone |
+| Calendue item | Stored locally | Synced over CalDAV | On your phone |
 | --- | --- | --- | --- |
 | Dated events | Yes | Yes, as `VEVENT` | Event in the `glasscalendar` calendar |
 | Monthly recurring events | Yes | Yes, as a recurring `VEVENT` with exceptions | Repeating event in `glasscalendar` |
@@ -133,12 +130,14 @@ CalDAV sync is optional. When enabled, GlassCalendar keeps its local data and yo
 
 Event reminders sync as calendar alarms: one for the chosen days-before value and one at the event's start. Synced tasks do not carry `VALARM`; iPhone Reminders applies its own all-day reminder time to them.
 
+> **About the collection names:** `glasscalendar` and `glassreminders` are kept for compatibility with existing servers, sync state, and phone accounts. Those are the calendar and list names you will see on your phone for now.
+
 ### Connect the desktop app
 
 1. Open the **Sync** panel from the top bar.
 2. Enter the **Server URL** (use HTTPS; `http://localhost:5232` also works from the desktop app for local Docker testing), **Username**, and **Password**.
 3. Click **Test connection**. You should see `Connection successful.`
-4. Click **Enable sync**. The password is stored in Windows Credential Manager under the service name `glasscalendar-caldav`; your data files store only the server URL and username.
+4. Click **Enable sync**. The password is stored in Windows Credential Manager under the service name `glasscalendar-caldav` (a legacy name kept so existing saved passwords keep working); your data files store only the server URL and username.
 5. The first sync creates `glasscalendar` and `glassreminders` on the server if they don't exist, then exchanges your data. The status strip reports the result and pull/push counts.
 
 ### Add it to your iPhone (Calendar + Reminders)
@@ -146,7 +145,7 @@ Event reminders sync as calendar alarms: one for the chosen days-before value an
 Run the desktop sync once first so the two collections exist. Then on the iPhone:
 
 1. Open **Settings → Calendar → Accounts → Add Account → Other → Add CalDAV Account**.
-2. Enter the same **Server** URL (HTTPS with a valid certificate; iOS requires it), **User Name**, and **Password**. Set **Description** to anything you like, such as `GlassCalendar`.
+2. Enter the same **Server** URL (HTTPS with a valid certificate; iOS requires it), **User Name**, and **Password**. Set **Description** to anything you like, such as `Calendue`.
 3. Tap **Next** and wait for verification. Enable both **Calendars** and **Reminders** for the account, then tap **Save**.
 4. Open **Calendar** and **Reminders** and pull down to refresh. If the calendar isn't visible in Calendar, tap **Calendars** at the bottom of the screen and make sure `glasscalendar` is ticked.
 
@@ -164,7 +163,7 @@ Other phones and desktop clients can connect with the same URL and credentials f
 
 ## Run your own CalDAV server
 
-GlassCalendar is a client. You point it at a CalDAV server you control, and the `caldav-server/` folder contains everything needed for a minimal single-user [Radicale 3](https://radicale.org/v3.html) server packaged for Docker and Railway.
+Calendue is a client. You point it at a CalDAV server you control, and the `caldav-server/` folder contains everything needed for a minimal single-user [Radicale 3](https://radicale.org/v3.html) server packaged for Docker and Railway.
 
 ### What the bundled server gives you
 
@@ -191,18 +190,18 @@ railway up -d
 railway domain           # creates/prints the public HTTPS URL
 ```
 
-Set the two variables in the Railway dashboard before the first boot, then enter the HTTPS URL, username, and password in GlassCalendar's **Sync** panel and on your phone.
+Set the two variables in the Railway dashboard before the first boot, then enter the HTTPS URL, username, and password in Calendue's **Sync** panel and on your phone.
 
 ### Run it locally with Docker
 
 ```bash
 cd caldav-server
-docker build -t glasscalendar-caldav .
+docker build -t calendue-caldav .
 docker run --rm -p 5232:5232 \
   -e CALDAV_USER=glass \
   -e CALDAV_PASSWORD=dev-password \
-  -v glasscalendar-caldav-data:/var/lib/radicale \
-  glasscalendar-caldav
+  -v calendue-caldav-data:/var/lib/radicale \
+  calendue-caldav
 ```
 
 `curl -i http://localhost:5232/` should return a `302` redirect. For local testing, use `http://localhost:5232` in the desktop app with username `glass` and password `dev-password`. For a real phone, terminate HTTPS in front of it or deploy to Railway.
@@ -263,19 +262,21 @@ With version 0.1.0, the build writes:
 ```text
 .
 ├─ App.tsx                  app shell, panels, shortcuts, reminders, midnight rollover
+├─ assets/                  master app icon and README/social banner
 ├─ components/              calendar grid, event modal, and the six side panels
 ├─ lib/
 │  ├─ storage.ts            JSON file + localStorage mirror, migration, corruption guards
 │  ├─ sync.ts               debounced sync controller
 │  ├─ syncState.ts          sync-state.json bookkeeping
 │  └─ caldav/               CalDAV client, credential bridge, iCal mapping, two-way engine
-├─ src-tauri/               Rust shell: window config, tray, single instance, autostart, keyring
+├─ logos/                   supplied horizontal wordmark logo
+├─ src-tauri/               Rust shell: window config, tray, single instance, autostart, keyring, icon set
 └─ caldav-server/           Radicale Docker image, config, entrypoint, deployment guide
 ```
 
 ## Your data and privacy
 
-GlassCalendar is local-first. Your content lives in JSON files on your machine, and the only network traffic is the CalDAV sync you configure. GlassCalendar doesn't ask you to sign up and includes no analytics or telemetry.
+Calendue is local-first. Your content lives in JSON files on your machine, and the only network traffic is the CalDAV sync you configure. Calendue doesn't ask you to sign up and includes no analytics or telemetry.
 
 ### Where your stuff lives (Windows)
 
@@ -284,7 +285,7 @@ GlassCalendar is local-first. Your content lives in JSON files on your machine, 
 | `%APPDATA%\com.harris.calendue\data.json` | All your content and settings: events, monthly events, notes, saved notes, Todo-day tasks, routines, seven-day routine logs, projects, sidebar width, and the sync URL/username |
 | `%APPDATA%\com.harris.calendue\sync-state.json` | CalDAV bookkeeping: collection URLs, ETags, content hashes, sequence numbers, and last sync result |
 | `%APPDATA%\com.harris.calendue\data.dev.json` and `sync-state.dev.json` | The same files for development builds |
-| Windows Credential Manager, service `glasscalendar-caldav` | Your CalDAV password, never written to the JSON files |
+| Windows Credential Manager, service `glasscalendar-caldav` | Your CalDAV password, never written to the JSON files; the service name is kept from earlier builds so saved passwords continue to work |
 | localStorage key `glasscalendar_data` in the WebView2 profile (`%LOCALAPPDATA%\com.harris.calendue`) | Synchronous mirror of your app data, updated on every edit; also where browser preview keeps its data |
 
 ### How saving works
@@ -298,21 +299,21 @@ GlassCalendar is local-first. Your content lives in JSON files on your machine, 
 
 - **Back up:** choose **Quit** from the tray, then copy `%APPDATA%\com.harris.calendue\data.json` somewhere safe. `sync-state.json` is optional bookkeeping; your content is in `data.json`.
 - **Restore:** quit the app, replace `%APPDATA%\com.harris.calendue\data.json` with your backup, and delete `%LOCALAPPDATA%\com.harris.calendue` so the old localStorage mirror can't win the "newer copy" check. Relaunch. This also resets WebView2 cache and notification permission.
-- **Full reset:** quit the app, uninstall Calendue, delete `%APPDATA%\com.harris.calendue` and `%LOCALAPPDATA%\com.harris.calendue`, and remove the `GlassCalendar` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` if it is still there. Server data on your CalDAV volume is separate; delete that volume too if you want it gone.
+- **Full reset:** quit the app, uninstall Calendue, delete `%APPDATA%\com.harris.calendue` and `%LOCALAPPDATA%\com.harris.calendue`, and remove the `Calendue` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` if it is still there. Server data on your CalDAV volume is separate; delete that volume too if you want it gone.
 
 ## Troubleshooting
 
 | Problem | What to do |
 | --- | --- |
-| Closing the window made the app vanish | It is in the system tray. Left-click the tray icon, or use the tray menu's **Show GlassCalendar**. Use **Quit** in that menu to exit fully. |
-| The app didn't start at login | Autostart only registers from a release build. Launch the installed Calendue once after installing or moving it; the startup entry refreshes on every release launch. Check Task Manager → Startup apps or `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` for `GlassCalendar`. |
+| Closing the window made the app vanish | It is in the system tray. Left-click the tray icon, or use the tray menu's **Show Calendue**. Use **Quit** in that menu to exit fully. |
+| The app didn't start at login | Autostart only registers from a release build. Launch the installed Calendue once after installing or moving it; the startup entry refreshes on every release launch. Check Task Manager → Startup apps or `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` for `Calendue`. |
 | No desktop notifications | Allow notifications for Calendue in Windows settings, then relaunch. Reminders are checked at launch and when the app crosses midnight. |
 | **Test connection** fails | Check the URL, username, and password. Use `https://` for Railway or `http://localhost:5232` for local Docker. Make sure the server is running and has `CALDAV_USER` and `CALDAV_PASSWORD` set. |
 | Sync works on desktop, phone shows nothing | Click **Sync now** once so the collections exist, confirm the phone account has both **Calendars** and **Reminders** enabled, then pull to refresh in both apps. |
 | iPhone refuses the CalDAV account | iOS needs a public HTTPS URL with a valid certificate. A local `http://` address only works for desktop testing. |
 | Changed the server password and auth now fails | The server only writes the password hash on first boot. Delete `/var/lib/radicale/users` on the volume, restart with the new `CALDAV_PASSWORD`, update the password in the app's Sync panel (then **Save changes**) and on your phone. |
-| Yesterday's routines are still in Reminders | Open **Sync → Sync now**. Only today's routines stay on the server; each sync purges older instances. Also make sure you are refreshing the GlassCalendar account's list. |
-| A routine disappeared from the phone | If you deleted it in Reminders today, GlassCalendar keeps it hidden until tomorrow without marking it done. If you deleted the routine in the desktop app, it is gone for good. |
+| Yesterday's routines are still in Reminders | Open **Sync → Sync now**. Only today's routines stay on the server; each sync purges older instances. Also make sure you are refreshing the sync account's list. |
+| A routine disappeared from the phone | If you deleted it in Reminders today, Calendue keeps it hidden until tomorrow without marking it done. If you deleted the routine in the desktop app, it is gone for good. |
 | Data looks wrong or reset | Check `%APPDATA%\com.harris.calendue` for `data.json` and any `data.json.corrupt-*` files, and keep corrupt files aside. Restore from backup using the steps above. |
 | Dev server or build fails | Confirm Node 18+, Rust, C++ Build Tools, and WebView2 are installed. Free port `8989` (`strictPort` is on), then try `npm run typecheck` and `npm run tauri dev`. |
 

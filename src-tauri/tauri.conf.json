@@ -24,7 +24,8 @@
       "digestAlgorithm": "sha256",
       "timestampUrl": ""
     },
-    "longDescription": "",
+    "shortDescription": "A lightweight personal hub for your calendar, routines, to-dos, notes, and projects.",
+    "longDescription": "Calendue opens full-screen in an instant, starts with Windows, waits in the tray, and syncs events and tasks to your phone over CalDAV.",
     "macOS": {
       "entitlements": null,
       "exceptionDomain": "",
@@ -33,7 +34,6 @@
       "signingIdentity": null
     },
     "resources": [],
-    "shortDescription": "",
     "linux": {
       "deb": {
         "depends": []
@@ -50,7 +50,7 @@
       {
         "fullscreen": true,
         "resizable": true,
-        "title": "GlassCalendar",
+        "title": "Calendue",
         "width": 1000,
         "height": 800,
         "center": true,
