@@ -30,12 +30,11 @@
 
 ![Calendue desktop app showing the month calendar and Notes panel](assets/screenshots/desktop.png)
 
-<p align="center">
-  <img src="assets/screenshots/compact.png" alt="Calendue compact layout with centered month selector and panel tabs" width="270" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="assets/screenshots/routine.png" alt="Calendue Daily Routine weekly report on a narrow window" width="270" />
-</p>
-<p align="center"><sub>The desktop split view with Notes open, the compact layout with its centered month switcher, and the seven-day Routine report.</sub></p>
+<p align="center"><sub>Month calendar, events, and the autosaving Notes panel in the desktop split view.</sub></p>
+
+![Calendue desktop app showing the Daily Routine weekly report beside the calendar](assets/screenshots/routine.png)
+
+<p align="center"><sub>Daily Routine with today's progress and the seven-day Weekly Report beside the calendar.</sub></p>
 
 ## Why Calendue
 
