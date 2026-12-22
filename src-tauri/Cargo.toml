@@ -2,7 +2,9 @@
 name = "glass-calendar"
 version = "0.1.0"
 description = "Calendue: a lightweight personal hub for your calendar, routines, to-dos, notes, and projects"
-authors = ["you"]
+authors = ["Muhammad Harris Rauf"]
+license = "MIT"
+repository = "https://github.com/harrisrauf/calendue"
 edition = "2021"
 
 [build-dependencies]

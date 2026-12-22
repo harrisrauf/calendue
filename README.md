@@ -4,21 +4,44 @@
   <p>The lightweight personal hub for your calendar, routines, to-dos, notes, and projects.<br />
   Built with Tauri v2, it opens full-screen in an instant and waits in your tray. Release builds start with Windows, and optional CalDAV sync keeps your phone in step.</p>
   <p>
+    <a href="https://github.com/harrisrauf/calendue/releases/latest"><img src="https://img.shields.io/badge/Download_for_Windows-Latest-2563eb?style=for-the-badge&logo=windows11&logoColor=white" alt="Download Calendue for Windows" /></a>
+  </p>
+  <p>
+    <a href="https://github.com/harrisrauf/calendue/releases/latest"><img src="https://img.shields.io/github/v/release/harrisrauf/calendue?style=flat-square&label=release" alt="Latest release" /></a>
+    <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4?style=flat-square&logo=windows11&logoColor=white" alt="Platform: Windows 10/11 x64" />
+    <img src="https://img.shields.io/badge/Tauri-v2-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Built with Tauri v2" />
+    <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 18" />
+    <img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" />
+  </p>
+  <p>
+    <a href="#screenshots">Screenshots</a> ·
     <a href="#whats-inside">What's inside</a> ·
     <a href="#keyboard-shortcuts">Keyboard shortcuts</a> ·
     <a href="#install-calendue">Install</a> ·
     <a href="#sync-with-your-phone">Phone sync</a> ·
     <a href="#run-your-own-caldav-server">Self-host CalDAV</a> ·
     <a href="#build-from-source">Build from source</a> ·
-    <a href="#your-data-and-privacy">Data &amp; privacy</a>
+    <a href="#your-data-and-privacy">Data &amp; privacy</a> ·
+    <a href="#contributing">Contributing</a>
   </p>
 </div>
+
+## Screenshots
+
+![Calendue desktop app showing the month calendar and Notes panel](assets/screenshots/desktop.png)
+
+<p align="center">
+  <img src="assets/screenshots/compact.png" alt="Calendue compact layout with centered month selector and panel tabs" width="270" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/screenshots/routine.png" alt="Calendue Daily Routine weekly report on a narrow window" width="270" />
+</p>
+<p align="center"><sub>The desktop split view with Notes open, the compact layout with its centered month switcher, and the seven-day Routine report.</sub></p>
 
 ## Why Calendue
 
 You have a thought, a task, an appointment, or a habit to track. You should not need a login screen and four clicks to write it down. Calendue takes you from your desktop to a full-screen month view in one click, with the notes scratchpad already open on the right so you can capture something straight away.
 
-- **Fast to open, small to install.** Built on Tauri v2 and the system webview, with no bundled browser. The v0.1.0 Windows installers are 3.84 MB (NSIS) and 5.56 MB (MSI).
+- **Fast to open, small to install.** Built on Tauri v2 and the system webview, with no bundled browser. The v0.1.0 Windows installers are under 4 MB (NSIS) and under 6 MB (MSI).
 - **Always a click away.** Release builds start with Windows, close to the system tray, and bring the existing window forward when launched again.
 - **Covers the whole day.** Calendar events, monthly recurring events, daily routines with a seven-day report card, a Todo-day hit list, a scratchpad with saved notes, and project checklists.
 - **Brings your phone along.** Two-way CalDAV sync puts events in iPhone Calendar and tasks and routines in iPhone Reminders. Any CalDAV-capable client can use the same server.
@@ -99,11 +122,11 @@ Shortcuts pause while you are typing in an input or textarea (except `Esc`, whic
 
 ### Use a release installer (Windows)
 
-1. Open the repository's **Releases** page and download the latest installer: `Calendue_<version>_x64-setup.exe` (NSIS) or `Calendue_<version>_x64_en-US.msi`.
+1. Download the latest installer from the [Releases page](https://github.com/harrisrauf/calendue/releases/latest): `Calendue_<version>_x64-setup.exe` (NSIS) or `Calendue_<version>_x64_en-US.msi` (MSI).
 2. Run the installer. The NSIS setup installs per-user into `%LOCALAPPDATA%\Calendue`, so no administrator prompt is needed.
 3. Launch **Calendue** from the Start menu and allow notifications if Windows asks, so event reminders can reach you.
 
-If no release is published yet, build the installers yourself with [Build from source](#build-from-source).
+> **SmartScreen note:** the Windows installers are not code-signed yet, so Windows may show "Windows protected your PC". Choose **More info → Run anyway** if you downloaded the file from this repository's Releases page. The full source is available to audit and build yourself with [Build from source](#build-from-source).
 
 ### What happens on first launch
 
@@ -111,7 +134,7 @@ If no release is published yet, build the installers yourself with [Build from s
 - **Closing hides, quitting exits.** The close button sends Calendue to the system tray. Left-click the tray icon to show or hide the app, or use the tray menu for **Show Calendue** and **Quit**. Choose **Quit** when you want the process to exit completely.
 - **Starts with Windows.** Release builds register themselves for startup at login under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` (value `Calendue`) and refresh that entry on each launch, so upgrades and moves don't leave a dead path behind. Development builds never register for startup.
 - **One window, always.** Launching Calendue while it is already running brings the existing window forward instead of opening a second copy.
-- **Notes are open first.** The scratchpad is visible on the right at launch; `Ctrl+F` or the Notes tab tucks it away, and any top-bar tab swaps the side panel.
+- **Notes are open first on desktop.** At 1360px and wider, the scratchpad is visible on the right at launch; `Ctrl+F` or the Notes tab tucks it away, and any top-bar tab swaps the side panel. Below 1360px the app uses a compact two-row header with labeled panel tabs and opens on the calendar; panels open below the header so the tabs stay reachable.
 
 ## Sync with your phone
 
@@ -217,7 +240,7 @@ docker run --rm -p 5232:5232 \
 ### Prerequisites
 
 - **Windows 10 or 11 x64** (the release builds and installers target Windows).
-- **Node.js 18 or newer** with npm (Node 20 LTS recommended).
+- **Node.js 20.19+ or 22.12+** with npm (Node 22 LTS recommended; required by Vite 8).
 - **Rust stable** installed through [rustup](https://rustup.rs/).
 - **Tauri v2 prerequisites for Windows:** Microsoft C++ Build Tools with the "Desktop development with C++" workload, plus the WebView2 Runtime (already present on Windows 11 and current Windows 10). See the [Tauri v2 prerequisites](https://v2.tauri.app/start/prerequisites/).
 
@@ -262,7 +285,7 @@ With version 0.1.0, the build writes:
 ```text
 .
 ├─ App.tsx                  app shell, panels, shortcuts, reminders, midnight rollover
-├─ assets/                  master app icon and README/social banner
+├─ assets/                  master app icon, README/social banner, and documentation screenshots
 ├─ components/              calendar grid, event modal, and the six side panels
 ├─ lib/
 │  ├─ storage.ts            JSON file + localStorage mirror, migration, corruption guards
@@ -270,6 +293,7 @@ With version 0.1.0, the build writes:
 │  ├─ syncState.ts          sync-state.json bookkeeping
 │  └─ caldav/               CalDAV client, credential bridge, iCal mapping, two-way engine
 ├─ logos/                   supplied horizontal wordmark logo
+├─ .github/                 CI/release workflows, Dependabot, issue forms, and PR template
 ├─ src-tauri/               Rust shell: window config, tray, single instance, autostart, keyring, icon set
 └─ caldav-server/           Radicale Docker image, config, entrypoint, deployment guide
 ```
@@ -320,9 +344,21 @@ Calendue is local-first. Your content lives in JSON files on your machine, and t
 ## Under the hood
 
 - **Desktop shell:** Tauri v2 (Rust), single-instance plugin, system tray, Windows registry autostart, `keyring` for credential storage, `tauri-plugin-http` for CORS-free CalDAV requests, `tauri-plugin-fs` for data files, and `tauri-plugin-notification` for event reminders.
-- **Frontend:** React 18, TypeScript 5, Vite 5, Tailwind CSS 3, Framer Motion, and lucide-react.
+- **Frontend:** React 18, TypeScript 5, Vite 8, Tailwind CSS 3, Framer Motion, and lucide-react.
 - **CalDAV and iCalendar:** `tsdav` for CalDAV, `ical.js` for generating and parsing `VEVENT` and `VTODO`.
 - **Server:** Radicale 3.8.3 with bcrypt auth on Python 3.13 Alpine (`caldav-server/`).
 - **Sync model:** each synced item has a stable key (`<id>@event:<date>`, `<id>@monthly`, `<id>@todo`, `<routineId>@routine:<date>`) tracked in `sync-state.json` by remote href, ETag, model hash, and sequence. A sync cycle ensures collections, purges non-today routines, pulls remote changes (remote wins), pushes local changes, then pushes local deletions.
 - **iCalendar mapping:** timed events use UTC date-times with a 30-minute duration; all-day events use `VALUE=DATE`; tasks carry `STATUS`, `COMPLETED`, and `PERCENT-COMPLETE` with both `DTSTART` and `DUE`; routines get one `VTODO` UID per routine per day.
 - **Local storage:** JSON file plus synchronous localStorage mirror, 250 ms debounced writes, automatic migration, and corrupt-file preservation.
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, the layout and compatibility checklist, and pull request expectations. Use the issue templates for reproducible bugs and focused feature ideas, and join [Discussions](https://github.com/harrisrauf/calendue/discussions) for questions, setups, and general ideas. Everyone participating is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Please report security or privacy issues privately through GitHub's [private vulnerability reporting](https://github.com/harrisrauf/calendue/security/advisories/new) instead of opening a public issue. See [SECURITY.md](SECURITY.md) for supported versions, scope, and what to include in a report.
+
+## License
+
+Calendue is released under the [MIT License](LICENSE). © 2026 Muhammad Harris Rauf.

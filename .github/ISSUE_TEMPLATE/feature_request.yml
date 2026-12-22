@@ -1,0 +1,59 @@
+name: Feature request
+description: Suggest an idea or improvement for Calendue.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea. For open-ended questions or setup help, use [Discussions](https://github.com/harrisrauf/calendue/discussions) instead.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation or friction you are running into.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+      description: Describe the behavior or feature you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds
+      description: Optional. Anything you have tried or other ways this could work.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Calendar and events
+        - Daily Routine
+        - Todo-day
+        - Notes
+        - Projects
+        - CalDAV Sync
+        - Phone setup
+        - Desktop shell or layout
+        - Documentation or repo
+        - Something else
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and Discussions and this is not a duplicate.
+          required: true
+        - label: This request fits Calendue's lightweight, local-first desktop focus.
+          required: false
