@@ -14,14 +14,19 @@ import { loadData, saveData } from './lib/storage';
 import { requestSync, syncNow, type SyncResult } from './lib/sync';
 import { SyncPanel, type SyncStatus } from './components/SyncPanel';
 
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+// Below this width the app switches to the compact single-pane layout. The
+// Tailwind top bar uses the matching `min-[1360px]` breakpoint.
+const COMPACT_BREAKPOINT = 1360;
+const COMPACT_HEADER_HEIGHT = 105; // 56px row 1 + 48px tab strip + 1px border
+
+function useIsCompactLayout() {
+  const [isCompact, setIsCompact] = useState(() => window.innerWidth < COMPACT_BREAKPOINT);
   useEffect(() => {
-    const fn = () => setIsMobile(window.innerWidth < 768);
+    const fn = () => setIsCompact(window.innerWidth < COMPACT_BREAKPOINT);
     window.addEventListener('resize', fn);
     return () => window.removeEventListener('resize', fn);
   }, []);
-  return isMobile;
+  return isCompact;
 }
 import { DayTile } from './components/DayTile';
 import { TopBar } from './components/TopBar';
@@ -114,14 +119,16 @@ function App() {
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [activePanel, setActivePanel] = useState<'NOTES' | 'EVENTS' | 'TASKS' | 'TODAY' | 'PROJECTS' | 'SYNC' | null>('NOTES');
+  const [activePanel, setActivePanel] = useState<'NOTES' | 'EVENTS' | 'TASKS' | 'TODAY' | 'PROJECTS' | 'SYNC' | null>(
+    () => (window.innerWidth < COMPACT_BREAKPOINT ? null : 'NOTES'),
+  );
 
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('disabled');
   const [syncMessage, setSyncMessage] = useState('');
   const [lastSyncAt, setLastSyncAt] = useState<string | undefined>(undefined);
 
   const [loaded, setLoaded] = useState(false);
-  const isMobile = useIsMobile();
+  const isCompact = useIsCompactLayout();
 
   // Keep the latest data available to long-lived callbacks (midnight timer).
   const appDataRef = useRef(appData);
@@ -504,7 +511,7 @@ function App() {
             </div>
 
             {/* Calendar Grid */}
-            <div className="flex-1 grid grid-cols-7 gap-1 sm:gap-2 md:gap-4 auto-rows-fr pb-2 md:pb-6">
+            <div className="flex-1 grid grid-cols-7 gap-1 sm:gap-2 md:gap-4 auto-rows-fr max-h-[26rem] sm:max-h-none pb-2 md:pb-6">
               {calendarDays.map((date) => {
                 const dateKey = formatDateKey(date);
                 const events = appData.events[dateKey] || EMPTY_EVENTS;
@@ -533,14 +540,17 @@ function App() {
       {/* Side panels */}
       <motion.div 
         className={twMerge(
-          "h-full shrink-0 border-l border-white/10 z-50",
-          isMobile ? "absolute right-0 bg-[#0c0c0c]" : "relative bg-black/40 backdrop-blur-md"
+          "border-l border-white/10",
+          isCompact
+            ? "absolute right-0 bottom-0 z-40 bg-[#0c0c0c]"
+            : "relative h-full shrink-0 z-50 bg-black/40 backdrop-blur-md"
         )}
+        style={isCompact ? { top: COMPACT_HEADER_HEIGHT } : undefined}
         initial={{ width: 0 }}
-        animate={{ width: activePanel !== null ? (isMobile ? '100vw' : sidebarWidth) : 0 }}
+        animate={{ width: activePanel !== null ? (isCompact ? '100vw' : sidebarWidth) : 0 }}
         transition={isResizing ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 30 }}
       >
-        {activePanel && !isMobile && (
+        {activePanel && !isCompact && (
           <div
             className="absolute left-0 top-0 bottom-0 w-2 -ml-1 cursor-col-resize z-50 hover:bg-white/10 transition-colors"
             onMouseDown={(e) => { e.preventDefault(); setIsResizing(true); }}

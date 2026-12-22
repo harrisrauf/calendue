@@ -94,8 +94,9 @@ const DayTileComponent: React.FC<DayTileProps> = ({
         })}
 
         {remainingCount > 0 && (
-          <div className="text-[10px] text-white/40 pl-3">
-            +{remainingCount} more
+          <div className="text-[10px] text-white/40 sm:pl-3">
+            <span className="sm:hidden">+{remainingCount}</span>
+            <span className="hidden sm:inline">+{remainingCount} more</span>
           </div>
         )}
       </div>
