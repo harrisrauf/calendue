@@ -40,7 +40,7 @@
 
 You have a thought, a task, an appointment, or a habit to track. You should not need a login screen and four clicks to write it down. Calendue takes you from your desktop to a full-screen month view in one click, with the notes scratchpad already open on the right so you can capture something straight away.
 
-- **Fast to open, small to install.** Built on Tauri v2 and the system webview, with no bundled browser. The v0.1.0 Windows installers are under 4 MB (NSIS) and under 6 MB (MSI).
+- **Fast to open, small to install.** Built on Tauri v2 and the system webview, with no bundled browser. The Windows installers are under 4 MB (NSIS) and under 6 MB (MSI).
 - **Always a click away.** Release builds start with Windows, close to the system tray, and bring the existing window forward when launched again.
 - **Covers the whole day.** Calendar events, monthly recurring events, daily routines with a seven-day report card, a Todo-day hit list, a scratchpad with saved notes, and project checklists.
 - **Brings your phone along.** Two-way CalDAV sync puts events in iPhone Calendar and tasks and routines in iPhone Reminders. Any CalDAV-capable client can use the same server.
@@ -261,11 +261,11 @@ npm run tauri dev
 npm run tauri build
 ```
 
-With version 0.1.0, the build writes:
+For the current version, the build writes:
 
 - `src-tauri/target/release/Calendue.exe` — the release executable
-- `src-tauri/target/release/bundle/nsis/Calendue_0.1.0_x64-setup.exe` — NSIS installer
-- `src-tauri/target/release/bundle/msi/Calendue_0.1.0_x64_en-US.msi` — MSI installer
+- `src-tauri/target/release/bundle/nsis/Calendue_<version>_x64-setup.exe` — NSIS installer
+- `src-tauri/target/release/bundle/msi/Calendue_<version>_x64_en-US.msi` — MSI installer
 
 ### Scripts
 

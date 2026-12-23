@@ -1,6 +1,6 @@
 [package]
 name = "glass-calendar"
-version = "0.1.0"
+version = "0.1.1"
 description = "Calendue: a lightweight personal hub for your calendar, routines, to-dos, notes, and projects"
 authors = ["Muhammad Harris Rauf"]
 license = "MIT"

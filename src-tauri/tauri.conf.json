@@ -42,7 +42,7 @@
   },
   "productName": "Calendue",
   "mainBinaryName": "Calendue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.harris.calendue",
   "plugins": {},
   "app": {

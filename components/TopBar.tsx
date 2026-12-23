@@ -107,7 +107,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               alt=""
               aria-hidden="true"
               draggable={false}
-              className="w-8 h-8 shrink-0 rounded-lg shadow-lg shadow-blue-500/20 select-none"
+              className="w-8 h-8 shrink-0 select-none"
             />
             <span className="font-semibold tracking-tight text-base hidden min-[480px]:inline whitespace-nowrap">Calendue</span>
           </div>
@@ -218,7 +218,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="w-8 h-8 rounded-lg shadow-lg shadow-blue-500/20 select-none"
+            className="w-8 h-8 shrink-0 select-none"
           />
           <span className="font-semibold tracking-tight text-lg hidden sm:inline">Calendue</span>
         </div>

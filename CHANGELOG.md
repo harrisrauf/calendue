@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-23
+
+### Changed
+
+- Removed the dark glass tile background from the app icon, Windows tray icon, Start menu/taskbar icon, and top-bar brand mark. The Calendue glyph now renders on a transparent background everywhere, with no blue glass glow behind it in the top bar.
+- Refreshed the README desktop screenshots with the transparent icon.
+- Rebuilt the Windows installers with the updated icon.
+
 ## [0.1.0] - 2026-12-22
 
 First release.
@@ -24,5 +32,6 @@ First release.
 - **Responsive layout:** a two-row compact header with labeled panel tabs and a centered month selector below 1360px, single-pane panels under the header, and compact calendar cells on phone-width layouts. Desktop 1360px+ keeps the split-pane layout.
 - **Local-first storage:** plain JSON data file, synchronous localStorage mirror, automatic migration, corrupt-file preservation, and a `data.dev.json` separation for development builds.
 
-[Unreleased]: https://github.com/harrisrauf/calendue/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/harrisrauf/calendue/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/harrisrauf/calendue/releases/tag/v0.1.1
 [0.1.0]: https://github.com/harrisrauf/calendue/releases/tag/v0.1.0
